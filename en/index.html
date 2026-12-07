@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangmin Lee | Data &amp; AI Portfolio</title>
+<meta name="description" content="Portfolio of Sangmin Lee: structuring numbers buried in documents with AI, and testing how they change decisions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="../">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="./">Sangmin Lee</a>
+  <nav><a href="#projects">Projects</a><a class="hide-sm" href="#about">About</a><a class="lang" href="../">한국어</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Data &amp; AI Portfolio</p>
+    <h1>I turn numbers buried in documents into structured data with AI, and test how they change decisions.</h1>
+    <p class="lead">I like to go past building a model: fix the evaluation criteria first, check every mistake against the source, and finish with a screen people can actually use.</p>
+    <div class="meta"><span>Applied Statistics, Yonsei University</span><a href="https://github.com/for1809" target="_blank" rel="noopener">github.com/for1809</a></div>
+  </div>
+
+  <section id="projects">
+    <p class="eyebrow">Projects</p>
+    <h2>Projects</h2>
+    <div class="cards">
+      <!-- Add a new project as the first card here (see README.md) -->
+      <a class="card" href="projects/rebook/">
+        <img src="../assets/img/rebook/scenario.png" alt="Scenario analysis screen of the rebook dashboard" loading="lazy">
+        <div class="body">
+          <span class="when">Oct to Nov 2026, team lead of 5</span>
+          <h3>rebook: recomputing hidden debt of data center companies from 10-K footnotes</h3>
+          <p>A fine-tuned Gemma 4 31B extracts footnotes into item tables; off-balance-sheet obligations are then added back to recompute the financial ratios of 39 companies. Dashboard-field precision 0.938.</p>
+          <div class="tags"><span class="tag">LLM fine-tuning</span><span class="tag">Evaluation design</span><span class="tag">Accounting</span><span class="tag">Dashboard</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/ddareungi/">
+        <img style="object-position:center" src="../assets/img/ddareungi/map.png" alt="Map of morning stock-out rates of Seoul public bikes" loading="lazy">
+        <div class="body">
+          <span class="when">Fall 2026, course team project</span>
+          <h3>Seoul's public bikes run out on the hills</h3>
+          <p>Joined a year of trips and hourly inventory for 2,713 stations to explore morning stock-outs. Each 10 m of elevation multiplies the odds of a frequently empty station by 2.16.</p>
+          <div class="tags"><span class="tag">Exploratory data analysis</span><span class="tag">Open data</span><span class="tag">R</span><span class="tag">Shiny</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">About</p>
+    <h2>What I do</h2>
+    <div class="skills">
+      <div class="skill"><b>Model building and evaluation</b><span>LLM fine-tuning (LoRA), precision and recall design, pre-registered evaluation protocols, error analysis</span></div>
+      <div class="skill"><b>Data pipelines</b><span>Collecting SEC filings and public data, joining sources with different IDs and formats, checking values against the source</span></div>
+      <div class="skill"><b>Statistics</b><span>Exploratory analysis (LOESS, coplots), regression, bootstrap intervals, sensitivity analysis</span></div>
+      <div class="skill"><b>Making results usable</b><span>Dashboards and deployed web servers, decks and reports that show each number next to its evidence</span></div>
+      <div class="skill"><b>Working with AI agents</b><span>Delegating implementation to coding agents while owning the design, criteria and judgment, and documenting what the AI did</span></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Sangmin Lee, last updated December 2026</span>
+  <span><a href="https://github.com/for1809" target="_blank" rel="noopener">GitHub</a></span>
+</div></footer>
+</body>
+</html>

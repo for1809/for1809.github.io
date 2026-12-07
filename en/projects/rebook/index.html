@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rebook: recomputing hidden debt from 10-K footnotes | Sangmin Lee</title>
+<meta name="description" content="A fine-tuned language model extracts 10-K footnotes into item tables, and off-balance-sheet obligations are added back to recompute the ratios of 39 data center companies.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="../../../projects/rebook/">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../../">Sangmin Lee</a>
+  <nav><a href="../../#projects">Projects</a><a class="hide-sm" href="../../#about">About</a><a class="lang" href="../../../projects/rebook/">한국어</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="p-hero">
+    <div class="crumb"><a href="../../#projects">Projects</a> / rebook</div>
+    <h1>rebook: reading 10-K footnotes with AI to recompute the hidden debt of data center companies</h1>
+    <p class="lead">Joint venture guarantees, unrecognized litigation and server useful lives live in the footnotes, not on the face of the statements. I extracted them with a fine-tuned language model and built a dashboard that shows how debt ratios and ROIC change once they are counted.</p>
+    <dl class="facts">
+      <div><dt>When</dt><dd>October to November 2026</dd></div>
+      <div><dt>Context</dt><dd>Finals of a national university accounting competition (AI-driven accounting analysis track)</dd></div>
+      <div><dt>Team</dt><dd>5 members, team lead</dd></div>
+      <div><dt>Outcome</dt><dd>Reached the finals; results announced 9 December 2026</dd></div>
+    </dl>
+    <div class="buttons">
+      <a class="btn primary" href="https://rebook-fwhz.onrender.com" target="_blank" rel="noopener">Open the live dashboard</a>
+      <a class="btn" href="#results">Jump to results</a>
+    </div>
+    <p class="cap">The dashboard UI is in Korean. It runs on a free server, so the first load can take a few dozen seconds.</p>
+  </div>
+
+  <section>
+    <p class="eyebrow">At a glance</p>
+    <div class="nums">
+      <div class="num"><b>0.938</b><span>Dashboard-field precision on 12 companies never used in training; passes the 0.85 bar set in advance</span></div>
+      <div class="num"><b>99.8%</b><span>Share of amounts output by the model that actually appear in the filing. Citing evidence by line number blocks hallucinated numbers by design</span></div>
+      <div class="num"><b>33.8% → 26.6%</b><span>META's ROIC after adding back its USD 44.1B off-balance-sheet joint venture exposure</span></div>
+      <div class="num"><b>39 companies</b><span>US-listed firms that own or operate data centers, recomputed from their FY2025 filings</span></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <p class="eyebrow">Problem</p>
+    <h2>The risk sits in footnote sentences, not in the numbers</h2>
+    <p>As AI data center spending soars, a company's earnings and debt depend heavily on how long it assumes servers last, whether it consolidates its joint ventures, and whether it expenses pending litigation. In its November 2026 Financial Stability Report, the Federal Reserve noted that major tech firms carry over USD 1 trillion of leases not yet commenced and over USD 2 trillion of other obligations such as guarantees.</p>
+    <p>This information is scattered across narrative footnotes rather than tagged tables, which makes cross-company comparison hard. META, for example, discloses a maximum loss exposure of USD 45.95B for its Hyperion data center joint venture, while the equity stake on its balance sheet is only USD 1.83B.</p>
+  </section>
+
+  <section class="prose">
+    <p class="eyebrow">My role</p>
+    <h2>As team lead, from problem definition to a public server</h2>
+    <ul>
+      <li><b>Extraction design:</b> moved from a first version that generated an answer per question to one that copies every item of a filing into an 11-section table, and set the labeling guide with the accounting members of the team.</li>
+      <li><b>Training and inference:</b> fine-tuned Gemma 4 31B with LoRA (one epoch on an H200 via Modal for USD 26.56) and built the extraction engine: mechanical verifier, rule filters, cross-checking between two models, and a small verifier model.</li>
+      <li><b>Evaluation design:</b> fixed the acceptance bar (precision 0.85) and the selection rule in writing before seeing results, and locked the test answers with a file hash before any prediction.</li>
+      <li><b>Recomputation and dashboard:</b> defined alternative metrics grounded in accounting standards (IAS 16, ASC 250, 450, 810) and credit analysis practice, and deployed a dashboard that recomputes as assumptions change, with live prices, FX rates and a Q&amp;A assistant.</li>
+      <li><b>Building with an AI agent:</b> implementation and bulk source checking were done together with a coding agent (Claude Code); design decisions, evaluation criteria and final judgments were mine. What the AI did is documented in a separate AI usage statement.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Approach</p>
+    <h2>Extract, Verify, Recompute (EVR)</h2>
+    <ol class="steps">
+      <li><b>Context</b>Collect the inline XBRL footnote blocks of a 10-K in document order, add passages from outside the notes retrieved by BM25 and bge-small embeddings fused with RRF, and split into windows of about 4,000 tokens.</li>
+      <li><b>Extraction</b>The fine-tuned Gemma 4 31B writes one JSONL row per item in each window, pointing to its evidence by line number instead of copying sentences.</li>
+      <li><b>Mechanical verification</b>Check that each amount and unit really appears on the cited line; values that fail are withdrawn, never repaired.</li>
+      <li><b>Precision boost</b>Cross-check against a second adapter trained with revised instructions; rows only one model produced are revived only if Gemma 4 12B judges them compliant with probability 0.7 or higher.</li>
+      <li><b>Recomputation</b>Add back off-balance-sheet JV exposure and unrecognized litigation to recompute debt ratio, ROIC, net debt to EBITDA and net income, including the fact that fines are not tax-deductible.</li>
+    </ol>
+  </section>
+
+  <section id="results">
+    <p class="eyebrow">Results</p>
+    <h2>Test set of 12 companies (FY2025 10-Ks never used in training)</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Configuration</th><th class="n">Row F1</th><th class="n">Amount precision</th><th class="n">Dashboard precision</th><th class="n">Dashboard recall</th></tr></thead>
+      <tbody>
+        <tr><td>Official model (single fine-tune)</td><td class="n">0.682</td><td class="n">0.725</td><td class="n">0.835</td><td class="n">0.606</td></tr>
+        <tr><td>Final (cross-check + 12B verifier)</td><td class="n">0.680</td><td class="n miss">0.766</td><td class="n hit">0.938</td><td class="n">0.528</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Green passes the 0.85 bar set in advance, red does not. The final configuration was chosen on the 22-filing validation set only; the test set was evaluated once per fixed configuration, five times in total, and the report says so.</p>
+
+    <h3>What recomputation revealed</h3>
+    <div class="prose">
+      <ul>
+        <li><b>The effect is concentrated.</b> 14 of 39 companies had items to add back, and the changes concentrated in firms with large off-balance-sheet guarantees (META debt ratio 68% → 92%) and miners whose unrecognized disputes are large relative to earnings (CleanSpark net income down 40.1%).</li>
+        <li><b>The nature of the risk differs by group.</b> For hyperscalers almost everything added back was latent obligations not yet commenced; other operators mixed in disputes already under way.</li>
+        <li><b>Latent obligations are the data center part.</b> All USD 61.98B of latent obligations were commitments for data center facilities, while only 4.4% of the USD 6.59B of active disputes related to data centers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Dashboard</p>
+    <h2>Change an assumption and the ratios update immediately</h2>
+    <figure>
+      <img src="../../../assets/img/rebook/scenario.png" alt="Scenario sensitivity panel and FY2025 financial ratios. META debt ratio from 68% to 92%, ROIC from 33.8% to 26.6%" loading="lazy">
+      <figcaption>Accounting-assumption sensitivity. Changing useful life, the share of JV exposure counted, or which lawsuits to recognize recomputes the table on the right.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../../assets/img/rebook/debt-sankey.png" alt="Sankey diagram in which long-term debt, other liabilities, JV exposure and unrecognized litigation flow into USD 196.1B of debt including footnotes" loading="lazy">
+      <figcaption>Debt including footnotes. USD 47.3B of off-balance-sheet debt is added to USD 148.8B of reported liabilities.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../../assets/img/rebook/stock-events.png" alt="One year of stock prices with litigation milestones marked and price moves around each event" loading="lazy">
+      <figcaption>Stock price and event dates. Price moves around each event show whether the market reacted to items that exist only in the footnotes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="prose">
+    <p class="eyebrow">What did not work, and what I learned</p>
+    <h2>Deciding what belongs in the table was harder than avoiding made-up numbers</h2>
+    <ul>
+      <li><b>Recall stayed near 0.6.</b> 133 of the 157 missed rows were rows the model never wrote, and windows with fewer true rows were missed more often. So the dashboard shows values checked against source quotes, and the in-house model serves as an independent cross-check.</li>
+      <li><b>Amount precision reached 0.766, short of the bar.</b> The remaining errors were not numbers absent from the filing but judgment errors: a different section (45 rows) or the same item written twice (38 rows).</li>
+      <li><b>The first trained model wrote NONE for every validation window.</b> Averaging the loss per example made the first token of empty windows count about 60 times more; I switched to token-level loss and from then on monitored first-decision accuracy during training.</li>
+      <li><b>Sector bias.</b> Training data leaned toward tech, and performance dropped on energy filings (mean per-filing score 0.83 vs 0.62).</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Stack</p>
+    <div class="stack">
+      <span>Python</span><span>Gemma 4 31B, 12B</span><span>LoRA fine-tuning</span><span>Modal (H200, A100)</span><span>BM25, bge-small, RRF</span><span>SEC EDGAR, inline XBRL</span><span>JavaScript dashboard</span><span>Render</span><span>Claude API (Haiku 5.5)</span><span>Claude Code</span><span>Git</span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Sangmin Lee</span>
+  <span><a href="https://github.com/for1809" target="_blank" rel="noopener">GitHub</a></span>
+</div></footer>
+</body>
+</html>

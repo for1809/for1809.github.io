@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul's public bikes run out on the hills | Sangmin Lee</title>
+<meta name="description" content="Joining a year of trips and hourly inventory for 2,713 Seoul bike stations to explore where morning stock-outs happen and what they move with.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="../../../projects/ddareungi/">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="../../">Sangmin Lee</a>
+  <nav><a href="../../#projects">Projects</a><a class="hide-sm" href="../../#about">About</a><a class="lang" href="../../../projects/ddareungi/">한국어</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="p-hero">
+    <div class="crumb"><a href="../../#projects">Projects</a> / Ddareungi</div>
+    <h1>Look before you cut: Seoul's public bikes run out on the hills</h1>
+    <p class="lead">I joined a full year (2025) of trip records and hourly inventory for 2,713 stations of Ddareungi, Seoul's public bike system, to find which stations have no bikes during the morning commute and what that goes along with.</p>
+    <dl class="facts">
+      <div><dt>When</dt><dd>Fall 2026 (finished in November)</dd></div>
+      <div><dt>Context</dt><dd>Final project, STA3115 Exploratory Data Analysis, Yonsei University</dd></div>
+      <div><dt>Team</dt><dd>Group 1; authored 87 of the 100 repository commits</dd></div>
+      <div><dt>Deliverables</dt><dd>Report, deck, Shiny app, open code</dd></div>
+    </dl>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/for1809/sta3115-ddareungi" target="_blank" rel="noopener">Code and report</a>
+      <a class="btn" href="https://for1809.github.io/sta3115-ddareungi-deck/" target="_blank" rel="noopener">Deck</a>
+      <a class="btn" href="https://tbowa7-for1809.shinyapps.io/look-before-you-cut/" target="_blank" rel="noopener">Shiny app</a>
+    </div>
+  </div>
+
+  <section>
+    <p class="eyebrow">At a glance</p>
+    <div class="nums">
+      <div class="num"><b>4.8% → 25.1%</b><span>Morning stock-out rate at stations below 20 m versus 40 m and above</span></div>
+      <div class="num"><b>2.16×</b><span>Odds of a frequently empty station per 10 m of elevation (logistic regression, 95% CI 1.98 to 2.38)</span></div>
+      <div class="num"><b>128 / 427</b><span>Low-usage stations that look like merger candidates but are in fact often empty at commute time</span></div>
+      <div class="num"><b>12 months</b><span>Estimated separately each month, the elevation effect points the same way every time (odds ratio 1.78 to 2.21)</span></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <p class="eyebrow">Problem</p>
+    <h2>Is a station with few rentals really a station with little demand?</h2>
+    <p>Ddareungi ridership fell two years in a row (from 44.91 million trips in 2023 to 37.37 million in 2025), and plans to downsize tend to start by merging the least-used stations. But rentals also depend on supply: demand that finds no bike is never recorded. So before cutting, we checked where bikes actually run short.</p>
+  </section>
+
+  <section class="prose">
+    <p class="eyebrow">My role</p>
+    <h2>A dozen public datasets joined into one table per station</h2>
+    <ul>
+      <li><b>Data collection and joining:</b> downloaded trips, hourly inventory, weather observations, resident population and contour maps, and joined them into one station table (2,736 stations, 58 columns). The trip and inventory data use different station ID schemes, so I linked them through the real-time rental API list, and detected each file's encoding and column names.</li>
+      <li><b>Terrain cleanup:</b> found that elevations interpolated from contour lines clumped at 5 m steps, switched to linear interpolation on a triangulated network (TIN), and confirmed the conclusions held before and after.</li>
+      <li><b>Exploratory analysis:</b> checked elevation, slope, subway distance, weather and a residential index one by one with LOESS surfaces, coplots, residual plots and logistic regression with interactions.</li>
+      <li><b>Communication:</b> wrote a paper-style report, built a 30-slide deck (with Korean and English figures), and a Shiny app for exploring individual stations.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Results</p>
+    <h2>Stock-outs cluster on high ground, and other explanations do not remove that</h2>
+    <figure>
+      <img src="../../../assets/img/ddareungi/map.png" alt="Level plot of morning stock-out rates across Seoul. The northern foothills and the southeastern edge are highest" loading="lazy">
+      <figcaption>Level plot of morning stock-out rates (LOESS surface over station coordinates). The northern foothills and the southeastern edge are highest. Labels are in Korean.</figcaption>
+    </figure>
+    <div class="prose">
+      <ul>
+        <li>Distance to the nearest subway station or university was not associated with stock-outs on its own.</li>
+        <li>Slope did not replace elevation, hilltop stations stayed empty even on rainy mornings, and adding a residential index left the elevation effect unchanged.</li>
+        <li>Moving the stock-out threshold to 20% or 40% gave the same conclusion.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../../../assets/img/ddareungi/logit.png" alt="Predicted morning stock-out probability by station elevation, for stations 200 m and 800 m from a subway station" loading="lazy">
+      <figcaption>Predicted probability of frequent morning stock-outs from the logistic model. Regardless of subway distance, it rises quickly above 40 m. Labels are in Korean.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="eyebrow">Stack</p>
+    <div class="stack">
+      <span>R (LOESS, coplot, glm)</span><span>R Markdown</span><span>Shiny</span><span>Python</span><span>Node.js</span><span>Seoul Open Data APIs</span><span>Copernicus DEM</span><span>KMA weather stations</span><span>Git</span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Sangmin Lee</span>
+  <span><a href="https://github.com/for1809" target="_blank" rel="noopener">GitHub</a></span>
+</div></footer>
+</body>
+</html>
