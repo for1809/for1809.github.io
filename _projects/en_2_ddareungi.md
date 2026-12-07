@@ -5,10 +5,10 @@ description: Exploratory data analysis course project, Fall 2026
 img: assets/img/ddareungi/map.png
 importance: 2
 category: Coursework
-permalink: /en/projects/ddareungi/
+permalink: /projects/ddareungi/
 ---
 
-[한국어]({{ '/projects/ddareungi/' | relative_url }}), [Code and report](https://github.com/for1809/sta3115-ddareungi), [Slides](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny app](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
+[한국어]({{ '/ko/projects/ddareungi/' | relative_url }}), [Code and report](https://github.com/for1809/sta3115-ddareungi), [Slides](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny app](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
 
 Final team project (Group 1) for STA3115 Exploratory Data Analysis at Yonsei University. I authored 87 of the 100 repository commits.
 

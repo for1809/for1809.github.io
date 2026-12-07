@@ -5,10 +5,10 @@ description: [맥락 한 줄. 예: 수업 팀 프로젝트, 2027년 1학기]
 img: assets/img/[이름]/[대표 그림].png
 importance: 3
 category: [대회 또는 수업 등]
-permalink: /projects/[이름]/
+permalink: /ko/projects/[이름]/
 ---
 
-[English]({{ '/en/projects/[이름]/' | relative_url }}), [저장소나 데모](링크)
+[English]({{ '/projects/[이름]/' | relative_url }}), [저장소나 데모](링크)
 
 [맥락: 어디서, 몇 명이, 내 역할]
 

@@ -5,23 +5,27 @@ main 브랜치에 push하면 GitHub Actions(`.github/workflows/deploy.yml`)가 J
 
 ## 구조
 
+설계와 내용 규칙은 `docs/DESIGN.md`에 있습니다. 영어가 기본이고 한국어 쪽은 `/ko/` 아래에 있습니다.
+
 | 경로 | 내용 |
 | --- | --- |
-| `_pages/about.md` | 첫 화면(한국어 소개, 최근 프로젝트, 주로 쓰는 것) |
-| `_pages/projects.md` | 한국어 프로젝트 목록. `display_categories`에 있는 분류(대회, 수업)만 보입니다 |
-| `_pages/en.md` | 영어 소개와 영어 프로젝트 목록(Competition, Coursework) |
-| `_projects/` | 프로젝트 한 건에 파일 하나. 한국어(`1_rebook.md`)와 영어(`en_1_rebook.md`)를 짝으로 둡니다 |
+| `_pages/about.md` | 첫 화면 `/` (영어). 연구 분야, News, Selected publications |
+| `_pages/ko.md` | 한국어 첫 화면 `/ko/` |
+| `_pages/publications.md` | 논문과 학회 발표 `/publications/` |
+| `_pages/projects.md` | 영어 프로젝트 목록 `/projects/` (Competition, Coursework) |
+| `_pages/ko_projects.md` | 한국어 프로젝트 목록 `/ko/projects/` (대회, 수업) |
+| `_pages/cv.md`, `_data/cv.yml` | CV `/cv/` |
+| `_data/socials.yml` | 연락처 아이콘(학교 메일, GitHub) |
+| `_projects/` | 프로젝트 한 건에 영어(`en_1_rebook.md`, `/projects/rebook/`)와 한국어(`1_rebook.md`, `/ko/projects/rebook/`) 파일 |
 | `assets/img/<이름>/` | 프로젝트 그림 |
 | `templates/project.md` | 새 프로젝트 파일의 빈 틀 |
-| `_config.yml` | 이름, 주소, 기능 설정 |
 
 ## 새 프로젝트 추가하기
 
-1. `templates/project.md`를 `_projects/3_<이름>.md`로 복사하고 채웁니다. `category`는 한국어 분류(대회, 수업 등), `importance`는 목록 순서입니다.
-2. 영어판을 `_projects/en_3_<이름>.md`로 만들고 `category`를 영어 분류(Competition, Coursework 등)로 둡니다.
-3. 그림을 `assets/img/<이름>/`에 넣습니다.
-4. 새 분류를 만들었다면 `_pages/projects.md`와 `_pages/en.md`의 `display_categories`에 추가합니다.
-5. `_pages/about.md`의 "최근 프로젝트"에 한 줄 추가하고 commit, push 합니다.
+1. `templates/project.md`를 `_projects/en_3_<이름>.md`(영어, `permalink: /projects/<이름>/`, 영어 분류)와 `_projects/3_<이름>.md`(한국어, `permalink: /ko/projects/<이름>/`, 한국어 분류)로 만듭니다. `importance`는 목록 순서입니다.
+2. 그림을 `assets/img/<이름>/`에 넣습니다.
+3. 새 분류(Research와 연구, Club과 동아리 등)를 쓰면 `_pages/projects.md`와 `_pages/ko_projects.md`의 `display_categories`에 추가합니다.
+4. `_data/cv.yml`의 Projects에 한 줄 추가하고, 발표나 수상이면 About과 한국어 첫 화면의 News에도 추가합니다.
 
 ## 프로젝트가 끝날 때마다 남길 것
 

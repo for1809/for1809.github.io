@@ -1,11 +1,11 @@
 ---
 layout: page
-title: 프로젝트
+title: Projects
 permalink: /projects/
-description: 대회와 수업에서 한 프로젝트입니다. 새 프로젝트가 끝날 때마다 추가합니다.
+description: Research, competition, coursework and club projects.
 nav: true
-nav_order: 2
-display_categories: [대회, 수업]
+nav_order: 3
+display_categories: [Competition, Coursework]
 horizontal: true
 ---
 

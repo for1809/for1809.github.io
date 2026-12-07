@@ -5,10 +5,10 @@ description: 제6회 대학생 회계경진대회 본선, 2026년 10월 ~ 11월,
 img: assets/img/rebook/scenario.png
 importance: 1
 category: 대회
-permalink: /projects/rebook/
+permalink: /ko/projects/rebook/
 ---
 
-[English]({{ '/en/projects/rebook/' | relative_url }}), [대시보드](https://rebook-fwhz.onrender.com) (무료 서버로 운영되어 첫 접속 시 30초 정도 걸릴 수 있습니다)
+[English]({{ '/projects/rebook/' | relative_url }}), [대시보드](https://rebook-fwhz.onrender.com) (무료 서버로 운영되어 첫 접속 시 30초 정도 걸릴 수 있습니다)
 
 제6회 대학생 회계경진대회 본선(AI 활용 회계분석 부문)에 출품한 5인 팀 프로젝트로, 팀장을 맡았습니다. 최종 결과는 2026년 12월 9일 발표 예정입니다.
 

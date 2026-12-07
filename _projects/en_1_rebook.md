@@ -5,10 +5,10 @@ description: Accounting competition finals, Oct to Nov 2026, team lead
 img: assets/img/rebook/scenario.png
 importance: 1
 category: Competition
-permalink: /en/projects/rebook/
+permalink: /projects/rebook/
 ---
 
-[한국어]({{ '/projects/rebook/' | relative_url }}), [Dashboard](https://rebook-fwhz.onrender.com) (in Korean; hosted on a free server, so the first load may take about 30 seconds)
+[한국어]({{ '/ko/projects/rebook/' | relative_url }}), [Dashboard](https://rebook-fwhz.onrender.com) (in Korean; hosted on a free server, so the first load may take about 30 seconds)
 
 A five-person team project submitted to the finals of the 6th University Accounting Competition (AI accounting analysis track), where I served as team lead. Final results will be announced on December 9, 2026.
 
