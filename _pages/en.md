@@ -11,7 +11,6 @@ display_categories: [Competition, Coursework]
 ### Education
 
 - Yonsei University, B.S. student in Applied Statistics, Mar. 2024 ~ present (expected graduation 2028)
-  GPA 3.87 / 4.5
 
 ### Research interests
 
@@ -44,10 +43,6 @@ display_categories: [Competition, Coursework]
 
 - LG Aimers, 9th cohort, completed Phase 1 and Phase 2
   LG AI Research, Jun. 22 ~ Sep. 2, 2026 (11 weeks)
-
-### Selected coursework
-
-- Machine Learning (A+), Mathematical Statistics I (A-), Mathematical Statistics II (A+), Statistical Machine Learning (A0), R and Python Programming (A+), Discrete Structures (A0), Object-Oriented Programming (A+)
 
 ### Skills
 
