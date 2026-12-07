@@ -6,7 +6,7 @@ description: 대회와 수업에서 한 프로젝트입니다. 새 프로젝트�
 nav: true
 nav_order: 2
 display_categories: [대회, 수업]
-horizontal: false
+horizontal: true
 ---
 
 <!-- pages/projects.md -->
@@ -18,10 +18,12 @@ horizontal: false
   </a>
   {% assign categorized_projects = site.projects | where: "category", category %}
   {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <div class="row row-cols-1 row-cols-md-3">
+  <div class="container">
+    <div class="row row-cols-1">
     {% for project in sorted_projects %}
-      {% include projects.liquid %}
+      {% include projects_horizontal.liquid %}
     {% endfor %}
+    </div>
   </div>
   {% endfor %}
 {% endif %}

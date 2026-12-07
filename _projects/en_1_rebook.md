@@ -8,7 +8,7 @@ category: Competition
 permalink: /en/projects/rebook/
 ---
 
-[한국어]({{ '/projects/rebook/' | relative_url }}) | [Open the dashboard](https://rebook-fwhz.onrender.com) (in Korean; the free server can take about 30 seconds to wake up)
+[한국어]({{ '/projects/rebook/', relative_url }}), [Open the dashboard](https://rebook-fwhz.onrender.com) (in Korean; the free server can take about 30 seconds to wake up)
 
 A five-person team project for the finals of a national university accounting competition (AI accounting analysis track). I led the team. Final results come out on December 9.
 
