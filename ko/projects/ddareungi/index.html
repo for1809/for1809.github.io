@@ -1,0 +1,115 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 서울 공공자전거 출근 시간 품절 분석 | Sangmin Lee </title> <meta name="author" content="Sangmin Lee"> <meta name="description" content="탐색적자료분석 수업 팀 프로젝트, 2026년 2학기"> <meta name="keywords" content="이상민, Sangmin Lee, medical AI, deep learning, machine learning, statistics, portfolio"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%8A&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://for1809.github.io/ko/projects/ddareungi/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Sangmin Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item active"> <a class="nav-link" href="/ko/">한국어 <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">서울 공공자전거 출근 시간 품절 분석</h1> <p class="post-description">탐색적자료분석 수업 팀 프로젝트, 2026년 2학기</p> </header> <article> <p><a href="/projects/ddareungi/">English</a>, <a href="https://github.com/for1809/sta3115-ddareungi" rel="external nofollow noopener" target="_blank">코드와 보고서</a>, <a href="https://for1809.github.io/sta3115-ddareungi-deck/">발표 자료</a>, <a href="https://tbowa7-for1809.shinyapps.io/look-before-you-cut/" rel="external nofollow noopener" target="_blank">Shiny 앱</a></p> <p>연세대학교 STA3115 탐색적자료분석 기말 팀 프로젝트(1조)입니다. 저장소 커밋 100건 중 87건을 작성했습니다.</p> <p>서울 따릉이 대여소 2,713곳의 2025년 이용 기록과 시간별 재고 기록을 결합해, 출근 시간 품절이 발생하는 대여소의 분포와 관련 요인을 분석했습니다.</p> <table> <thead> <tr> <th>지표</th> <th>내용</th> </tr> </thead> <tbody> <tr> <td>4.8% → 25.1%</td> <td>출근 시간 품절 비율 (고도 20m 미만 대여소 대 40m 이상 대여소)</td> </tr> <tr> <td>2.16배</td> <td>고도 10m 증가당 품절 빈발 대여소일 오즈 (로지스틱 회귀)</td> </tr> <tr> <td>128곳</td> <td>이용이 적어 통합 후보로 분류될 427곳 중 실제 품절이 잦은 곳</td> </tr> </tbody> </table> <h3 id="배경">배경</h3> <p>따릉이 이용 건수는 2년 연속 감소했고(2023년 4,491만 건에서 2025년 3,737만 건), 운영 규모를 줄이는 논의에서는 이용이 적은 대여소의 통합이 먼저 검토되기 쉽습니다. 그러나 자전거가 없어 대여하지 못한 수요는 기록에 남지 않습니다. 이에 이용이 적은 원인이 수요 부족인지 공급 부족인지를 먼저 확인했습니다.</p> <h3 id="역할">역할</h3> <p>데이터 수집과 결합을 주로 담당했습니다. 이동 기록, 시간별 재고, 기상 관측, 생활인구, 수치지도 등고선 등 공개 자료 약 10종을 대여소 단위 통합 표(2,736곳, 58열)로 구성했습니다. 이동 데이터와 재고 데이터의 대여소 번호 체계가 달라 실시간 대여정보 API의 대여소 목록으로 연결했고, 파일마다 다른 인코딩과 열 이름을 판별해 처리했습니다.</p> <p>등고선 보간 고도가 5m 단위로 집중되는 문제를 발견해 삼각망(TIN) 선형 보간으로 재산정했고, 변경 전후 결론이 같은지 확인했습니다. 분석은 LOESS 곡면, coplot, 잔차 그림, 로지스틱 회귀로 수행했으며, 보고서, 발표 자료, 대여소별 조회용 Shiny 앱을 제작했습니다.</p> <h3 id="결과">결과</h3> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/ddareungi/map-480.webp 480w,/assets/img/ddareungi/map-800.webp 800w,/assets/img/ddareungi/map-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/ddareungi/map.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="출근 시간 품절 비율 지도" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption">출근 시간 품절 비율(대여소 좌표에 대한 LOESS 곡면). 북쪽 산자락과 동남쪽 외곽이 높습니다.</div> <p>품절은 고지대에 집중되었고, 다른 설명 변수를 통제해도 이 관계는 유지되었습니다. 지하철역과 대학까지의 거리는 단독으로 품절과 관련이 없었고, 경사는 고도를 대체하지 못했습니다. 비 오는 아침에도 고지대 대여소의 품절은 거의 같았으며, 주거 지수를 넣어도 고도 효과는 변하지 않았습니다. 월별로 따로 추정해도 12개월 모두 같은 방향(오즈비 1.78~2.21)이었습니다.</p> <p>통합 후보로 분류될 저이용 대여소 427곳 중 128곳은 출근 시간 품절이 잦은 곳이었고, 그중 95곳이 고도 40m 이상이었습니다. 규모 조정 전에 공급 부족 여부를 먼저 확인해야 한다는 것이 결론입니다.</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/ddareungi/logit-480.webp 480w,/assets/img/ddareungi/logit-800.webp 800w,/assets/img/ddareungi/logit-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/ddareungi/logit.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="고도에 따른 품절 확률" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption">로지스틱 회귀로 예측한 품절 확률. 지하철역까지의 거리와 관계없이 고도 40m를 넘으면 빠르게 증가합니다.</div> <h3 id="사용-기술">사용 기술</h3> <p>R (LOESS, coplot, glm), R Markdown, Shiny, Python, Node.js, 서울 열린데이터광장 API, Copernicus DEM, 기상청 AWS</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Sangmin Lee. <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme, hosted on GitHub Pages. Last updated: December 07, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "Publications",
+          description: "Manuscripts and conference presentations.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Research, competition, coursework and club projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Publications and conference presentations are listed on the Publications page.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-한국어",
+          title: "한국어",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/ko/";
+          },
+        },{id: "projects-rebook-10-k-주석-기반-부채-재산정",
+          title: 'rebook: 10-K 주석 기반 부채 재산정',
+          description: "제6회 대학생 회계경진대회 본선, 2026년 10월 ~ 11월, 팀장",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/rebook/";
+            },},{id: "projects-서울-공공자전거-출근-시간-품절-분석",
+          title: '서울 공공자전거 출근 시간 품절 분석',
+          description: "탐색적자료분석 수업 팀 프로젝트, 2026년 2학기",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ddareungi/";
+            },},{id: "projects-rebook-footnote-based-debt-recomputation-from-10-k-filings",
+          title: 'rebook: footnote-based debt recomputation from 10-K filings',
+          description: "Accounting competition finals, Oct to Nov 2026, team lead",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/rebook/";
+            },},{id: "projects-morning-stock-outs-in-seoul-39-s-public-bike-system",
+          title: 'Morning stock-outs in Seoul&amp;#39;s public bike system',
+          description: "Exploratory data analysis course project, Fall 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ddareungi/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%66%6F%72%31%38%30%39@%79%6F%6E%73%65%69.%61%63.%6B%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/for1809", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
