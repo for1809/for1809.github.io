@@ -2,15 +2,17 @@
 layout: page
 title: English
 permalink: /en/
-description: Sangmin Lee, Applied Statistics at Yonsei University
+description: Sangmin Lee, Applied Statistics, Yonsei University
 nav: true
 nav_order: 3
 display_categories: [Competition, Coursework]
 ---
 
-I study applied statistics at Yonsei University. Most of my projects start with numbers scattered across messy sources, like company filings or city open data, and end with recomputing something from them. Most recently I fine-tuned a language model to read the footnotes of US 10-K filings.
+I am an undergraduate in Applied Statistics at Yonsei University, studying data analysis and machine learning on a statistical foundation. I am interested in carrying out the full analysis process myself, from data collection and cleaning through model design and evaluation to communicating results. Projects from coursework and competitions are listed below.
 
-What I usually work with: Python, R and JavaScript; LLM fine-tuning (LoRA) and evaluation, regression and exploratory analysis; public data such as SEC EDGAR filings and Seoul Open Data; putting results on the web with GitHub Pages, Render and Shiny; and building alongside coding agents such as Claude Code.
+**Interests:** statistical modeling and exploratory data analysis; machine learning and LLM applications; visualization and deployment of analytical results.
+
+**Skills:** Python, R, JavaScript; LLM fine-tuning (LoRA), regression, exploratory data analysis (LOESS, coplots); SEC EDGAR (inline XBRL), Seoul Open Data, weather station data; GitHub Pages, Render, Shiny; development with coding agents (Claude Code).
 
 GitHub: [github.com/for1809](https://github.com/for1809)
 
