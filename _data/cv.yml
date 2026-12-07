@@ -28,16 +28,14 @@ cv:
     Projects:
       - name: "rebook: footnote-based debt recomputation from 10-K filings"
         url: https://for1809.github.io/projects/rebook/
-        start_date: "2026-10"
-        end_date: "2026-11"
+        date: "2026"
         summary: Finals of the 6th University Accounting Competition (AI accounting analysis track), team lead.
       - name: Morning stock-outs in Seoul's public bike system
         url: https://for1809.github.io/projects/ddareungi/
         date: "2026"
         summary: STA3115 Exploratory Data Analysis, Yonsei University, team project.
       - name: Pitch-type prediction using machine learning
-        start_date: "2025-03"
-        end_date: "2025-05"
+        date: "2025"
         summary: Yonsei Sports Analysis Lab (YSAL), student club.
 
     Training:
