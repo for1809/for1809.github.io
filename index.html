@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이상민 | 데이터와 AI 포트폴리오</title>
-<meta name="description" content="문서 속 숫자를 AI로 구조화하고, 그 숫자가 판단을 어떻게 바꾸는지 검증하는 이상민의 포트폴리오.">
+<title>이상민 포트폴리오</title>
+<meta name="description" content="연세대학교 응용통계학과 이상민의 프로젝트 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,32 +18,30 @@
 
 <main class="wrap">
   <div class="hero">
-    <p class="eyebrow">Data &amp; AI Portfolio</p>
-    <h1>문서 속 숫자를 AI로 구조화하고,<br>그 숫자가 판단을 어떻게 바꾸는지 검증합니다.</h1>
-    <p class="lead">모델을 만드는 데서 끝내지 않고, 평가 기준을 먼저 정하고, 틀린 곳을 원문으로 확인하고, 결과를 사람이 쓸 수 있는 화면까지 만드는 일을 좋아합니다.</p>
-    <div class="meta"><span>연세대학교 응용통계학과</span><a href="https://github.com/for1809" target="_blank" rel="noopener">github.com/for1809</a></div>
+    <h1>이상민</h1>
+    <p class="lead">연세대학교 응용통계학과에 다니고 있습니다. 공시 문서나 공공데이터처럼 숫자가 여기저기 흩어져 있는 자료를 모아 정리하고, 그걸로 다시 계산해 보는 프로젝트를 주로 했습니다. 최근에는 언어 모델을 직접 학습시켜 미국 기업의 10-K 주석을 읽게 하는 작업을 했습니다.</p>
+    <div class="meta"><a href="https://github.com/for1809" target="_blank" rel="noopener">github.com/for1809</a></div>
   </div>
 
   <section id="projects">
-    <p class="eyebrow">Projects</p>
     <h2>프로젝트</h2>
     <div class="cards">
       <!-- 새 프로젝트는 이 자리에 카드 하나를 맨 위로 추가합니다 (README.md 참고) -->
       <a class="card" href="projects/rebook/">
         <img src="assets/img/rebook/scenario.png" alt="rebook 대시보드의 회계 가정 민감도 분석 화면" loading="lazy">
         <div class="body">
-          <span class="when">2026년 10월 ~ 11월, 팀 프로젝트, 팀장</span>
-          <h3>rebook: 10-K 주석으로 데이터센터 기업의 숨은 부채 재계산</h3>
-          <p>미세조정한 Gemma 4 31B로 주석을 항목표로 추출하고, 장부 밖 의무를 반영해 39개사의 재무지표를 다시 계산했습니다. 대시보드 필드 정밀도 0.938.</p>
-          <div class="tags"><span class="tag">LLM 미세조정</span><span class="tag">평가 설계</span><span class="tag">회계</span><span class="tag">대시보드</span></div>
+          <span class="when">2026년 10월 ~ 11월, 회계경진대회 본선, 팀장</span>
+          <h3>rebook: 10-K 주석으로 데이터센터 기업의 부채 다시 계산하기</h3>
+          <p>Gemma 4 31B를 학습시켜 주석에서 보증, 소송, 내용연수 정보를 뽑고, 이걸 반영해 39개 기업의 재무지표를 다시 계산했습니다.</p>
+          <div class="tags"><span class="tag">LLM 미세조정</span><span class="tag">평가</span><span class="tag">회계</span><span class="tag">대시보드</span></div>
         </div>
       </a>
       <a class="card" href="projects/ddareungi/">
         <img style="object-position:center" src="assets/img/ddareungi/map.png" alt="서울 따릉이 출근 시간 품절 비율 지도" loading="lazy">
         <div class="body">
-          <span class="when">2026년 2학기, 수업 팀 프로젝트</span>
-          <h3>따릉이가 모자라는 곳은 언덕 위다</h3>
-          <p>대여소 2,713곳의 1년치 이용과 재고 기록을 결합해 출근 시간 품절을 탐색했습니다. 고도 10m당 품절 대여소일 오즈 2.16배.</p>
+          <span class="when">2026년 2학기, 탐색적자료분석 수업 팀 프로젝트</span>
+          <h3>따릉이는 왜 언덕 위에서 모자랄까</h3>
+          <p>대여소 2,713곳의 1년치 이용 기록과 재고 기록을 합쳐, 출근 시간에 자전거가 없는 대여소가 어디인지 살펴봤습니다.</p>
           <div class="tags"><span class="tag">탐색적 자료분석</span><span class="tag">공공데이터</span><span class="tag">R</span><span class="tag">Shiny</span></div>
         </div>
       </a>
@@ -51,20 +49,21 @@
   </section>
 
   <section id="about">
-    <p class="eyebrow">About</p>
-    <h2>할 수 있는 일</h2>
-    <div class="skills">
-      <div class="skill"><b>모델 개발과 평가</b><span>LLM 미세조정(LoRA), 정밀도와 재현율 설계, 사전에 고정한 평가 프로토콜, 오류 유형 분석</span></div>
-      <div class="skill"><b>데이터 파이프라인</b><span>SEC 공시와 공공데이터 수집, 서로 다른 ID와 형식의 결합, 원문 대조 검증</span></div>
-      <div class="skill"><b>통계 분석</b><span>탐색적 자료분석(LOESS, coplot), 회귀 모형, 부트스트랩 신뢰구간, 민감도 분석</span></div>
-      <div class="skill"><b>결과를 쓸 수 있게</b><span>대시보드와 웹 서버 배포, 발표 덱, 보고서. 숫자를 근거 문장과 함께 보여 주는 화면</span></div>
-      <div class="skill"><b>AI 에이전트와 일하기</b><span>코딩 에이전트에 구현을 맡기되 설계, 기준, 판정은 직접 하고, AI가 한 일을 문서로 공개</span></div>
+    <h2>주로 쓰는 것</h2>
+    <div class="prose">
+      <ul>
+        <li>Python, R, JavaScript</li>
+        <li>LLM 미세조정(LoRA)과 평가, 회귀 분석, 탐색적 자료분석(LOESS, coplot)</li>
+        <li>SEC EDGAR 공시, 서울 열린데이터광장, 기상청 관측 자료 같은 공개 데이터</li>
+        <li>GitHub Pages, Render, Shiny로 결과를 웹에 올리는 일</li>
+        <li>Claude Code 같은 코딩 에이전트와 함께 개발하는 방식</li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 이상민, 마지막 갱신 2026년 12월</span>
+  <span>© 2026 이상민, 2026년 12월 갱신</span>
   <span><a href="https://github.com/for1809" target="_blank" rel="noopener">GitHub</a></span>
 </div></footer>
 </body>
