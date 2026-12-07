@@ -8,7 +8,7 @@ category: 수업
 permalink: /projects/ddareungi/
 ---
 
-[English]({{ '/en/projects/ddareungi/', relative_url }}), [코드와 보고서](https://github.com/for1809/sta3115-ddareungi), [발표 자료](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny 앱](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
+[English]({{ '/en/projects/ddareungi/' | relative_url }}), [코드와 보고서](https://github.com/for1809/sta3115-ddareungi), [발표 자료](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny 앱](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
 
 연세대학교 STA3115 탐색적자료분석의 기말 팀 프로젝트(1조)입니다. 저장소 커밋 100건 중 87건을 제가 했습니다.
 

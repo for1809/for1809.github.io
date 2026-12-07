@@ -8,7 +8,7 @@ category: 대회
 permalink: /projects/rebook/
 ---
 
-[English]({{ '/en/projects/rebook/', relative_url }}), [대시보드 열기](https://rebook-fwhz.onrender.com) (무료 서버라 처음 열 때 30초쯤 걸릴 수 있습니다)
+[English]({{ '/en/projects/rebook/' | relative_url }}), [대시보드 열기](https://rebook-fwhz.onrender.com) (무료 서버라 처음 열 때 30초쯤 걸릴 수 있습니다)
 
 제6회 대학생 회계경진대회 본선(AI 활용 회계분석 부문)에 낸 5명 팀 프로젝트이고, 팀장을 맡았습니다. 최종 결과는 12월 9일에 발표됩니다.
 

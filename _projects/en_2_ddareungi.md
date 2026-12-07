@@ -8,7 +8,7 @@ category: Coursework
 permalink: /en/projects/ddareungi/
 ---
 
-[한국어]({{ '/projects/ddareungi/', relative_url }}), [Code and report](https://github.com/for1809/sta3115-ddareungi), [Slides](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny app](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
+[한국어]({{ '/projects/ddareungi/' | relative_url }}), [Code and report](https://github.com/for1809/sta3115-ddareungi), [Slides](https://for1809.github.io/sta3115-ddareungi-deck/), [Shiny app](https://tbowa7-for1809.shinyapps.io/look-before-you-cut/)
 
 A final team project (Group 1) for STA3115 Exploratory Data Analysis at Yonsei University. 87 of the 100 repository commits are mine.
 
