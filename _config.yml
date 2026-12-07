@@ -6,8 +6,7 @@ title: Sangmin Lee # the website title (if blank, full name will be used instead
 first_name: Sangmin
 middle_name:
 last_name: Lee
-contact_note: >
-  Contact me by email.
+contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Sangmin Lee, B.S. student in Applied Statistics, Yonsei University. Medical AI and statistical machine learning.
 footer_text: >
