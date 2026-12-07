@@ -8,9 +8,9 @@ nav_order: 3
 display_categories: [Competition, Coursework]
 ---
 
-I am an undergraduate in Applied Statistics at Yonsei University, studying data analysis and machine learning on a statistical foundation. I am interested in carrying out the full analysis process myself, from data collection and cleaning through model design and evaluation to communicating results. Projects from coursework and competitions are listed below.
+I am an undergraduate in Applied Statistics at Yonsei University, working in data analysis and machine learning on a statistical foundation. I handle the full analysis process, from data collection and cleaning through model design and evaluation to communicating results. Projects from coursework and competitions are listed below.
 
-**Interests:** statistical modeling and exploratory data analysis; machine learning and LLM applications; visualization and deployment of analytical results.
+**Focus areas:** statistical modeling and exploratory data analysis; machine learning and LLM applications; visualization and deployment of analytical results.
 
 **Skills:** Python, R, JavaScript; LLM fine-tuning (LoRA), regression, exploratory data analysis (LOESS, coplots); SEC EDGAR (inline XBRL), Seoul Open Data, weather station data; GitHub Pages, Render, Shiny; development with coding agents (Claude Code).
 
