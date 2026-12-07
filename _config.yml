@@ -12,7 +12,7 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
   이상민의 프로젝트 모음. 연세대학교 응용통계학과.
 footer_text: >
   <a href="https://github.com/alshedivat/al-folio">al-folio</a> 테마, GitHub Pages로 게시.
-keywords: 이상민, Sangmin Lee, data science, machine learning, portfolio
+keywords: 이상민, Sangmin Lee, medical AI, deep learning, machine learning, statistics, portfolio
 lang: ko # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 📊 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
