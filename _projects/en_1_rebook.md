@@ -29,7 +29,7 @@ Because this information is spread across narrative text rather than tables, it 
 
 ### Role
 
-I defined the accounting criteria together with teammates preparing for the Korean CPA exam. I built the data and training pipeline on my own, from collecting 10-K filings from SEC EDGAR and constructing the training data to fine-tuning, verification and evaluation, and was also responsible for the dashboard.
+I defined the accounting criteria together with teammates with a background in accounting. I built the data and training pipeline on my own, from collecting 10-K filings from SEC EDGAR and constructing the training data to fine-tuning, verification and evaluation, and was also responsible for the dashboard.
 
 The initial approach generated an answer per question, but it repeatedly selected the wrong case within the same filing. I therefore moved to a structure that transfers every item of a filing into an item table with 11 sections. I fine-tuned Gemma 4 31B with LoRA and combined it with a verifier that confirms each extracted value appears on the source line it cites.
 
