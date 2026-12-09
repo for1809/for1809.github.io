@@ -31,11 +31,9 @@ Because this information is spread across narrative text rather than tables, it 
 
 I defined the accounting criteria together with teammates majoring in accounting, and was responsible for the extraction model, the evaluation design and the dashboard.
 
-The initial approach generated an answer per question, but it repeatedly selected the wrong case within the same filing. I therefore moved to a structure that transfers every item of a filing into an item table with 11 sections. I fine-tuned Gemma 4 31B with LoRA (one epoch on an H200, USD 26.56) and combined it with a verifier that confirms each extracted value appears on the source line it cites.
+The initial approach generated an answer per question, but it repeatedly selected the wrong case within the same filing. I therefore moved to a structure that transfers every item of a filing into an item table with 11 sections. I fine-tuned Gemma 4 31B with LoRA and combined it with a verifier that confirms each extracted value appears on the source line it cites.
 
 Before evaluation, I fixed the acceptance criterion (precision 0.85) and the rule for selecting the final configuration in writing, and locked the test answer files with a hash before any prediction. I defined the recomputation method based on accounting standards and credit rating practice, and deployed a dashboard on Render that recalculates the ratios as assumptions change.
-
-Implementation used a coding agent (Claude Code). Design decisions, evaluation criteria and the judgment of results were my own, and the work performed by AI is disclosed separately in the AI usage statement submitted to the competition.
 
 ### Method
 
