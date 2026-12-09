@@ -32,3 +32,8 @@ latest_posts:
 ### 대표 논문
 
 - Kim, D.\*, **Lee, S.**\*, et al. "Early-Phase FP-CIT PET improves deep learning classification of Parkinsonism: a multicenter study." 수정 중(Revision in progress). \*공동 제1저자.
+
+<style>
+  .social .contact-icons { font-size: 2rem; }
+  .social .contact-icons a { margin: 0 0.4rem; }
+</style>

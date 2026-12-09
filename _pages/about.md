@@ -30,3 +30,8 @@ latest_posts:
 ### Selected publications
 
 - Kim, D.\*, **Lee, S.**\*, et al. "Early-Phase FP-CIT PET improves deep learning classification of Parkinsonism: a multicenter study." Revision in progress. \*Co-first authors.
+
+<style>
+  .social .contact-icons { font-size: 2rem; }
+  .social .contact-icons a { margin: 0 0.4rem; }
+</style>

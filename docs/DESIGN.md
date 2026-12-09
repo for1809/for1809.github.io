@@ -30,7 +30,7 @@
 - 소개 문단을 쓰지 않는다. 다음 순서의 짧은 항목만 둔다.
   1. 부제: `B.S. student in Applied Statistics, Yonsei University`
   2. 연구 분야 한 줄: Medical AI, deep learning, computer vision, statistical machine learning
-  3. 연락처 아이콘: 학교 메일, GitHub
+  3. 연락처 아이콘: 학교 메일, GitHub. 테마 기본 크기(4rem)는 너무 커서 `about.md`와 `ko.md` 끝의 `<style>` 블록으로 2rem으로 줄인다(테마 파일을 만들지 않기 위해 쪽 안에서 덮어쓴다).
   4. News: `월. 연도: 한 줄` 목록. 최근 순으로 최대 6개. 발표, 수상, 수료, 대회 결과만. 테마의 `_news` 기능은 날짜를 일 단위로 표시해 쓰지 않고 About 쪽에 직접 쓴다.
   5. Selected publications: Publications 쪽 항목 중 대표 1~2건을 그대로 옮긴다.
 - 학력, 경력, 기술은 About에 다시 쓰지 않는다(CV 쪽에만 둔다).
