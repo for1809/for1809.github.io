@@ -20,6 +20,7 @@ latest_posts:
 
 ### News
 
+- Dec. 2026: Selected as one of the top 5 teams for the final presentation at the 6th University Accounting Competition (AI accounting analysis track). [Project]({{ '/projects/rebook/' | relative_url }})
 - Nov. 2026: Submitted the final report to the finals of the 6th University Accounting Competition (AI accounting analysis track) as team lead. [Project]({{ '/projects/rebook/' | relative_url }})
 - Sep. 2026: Completed Phase 1 and Phase 2 of LG Aimers, 9th cohort (LG AI Research).
 - May ~ Jun. 2026: Poster presentation at SNMMI 2026, Los Angeles.

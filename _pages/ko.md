@@ -22,6 +22,7 @@ latest_posts:
 
 ### 소식
 
+- 2026년 12월: 제6회 대학생 회계경진대회(AI 활용 회계분석 부문) 상위 5팀으로 최종 발표 진출. [프로젝트]({{ '/ko/projects/rebook/' | relative_url }})
 - 2026년 11월: 제6회 대학생 회계경진대회 본선(AI 활용 회계분석 부문)에 팀장으로 최종보고서 제출. [프로젝트]({{ '/ko/projects/rebook/' | relative_url }})
 - 2026년 9월: LG AI연구원 LG Aimers 9기 Phase 1과 Phase 2 수료.
 - 2026년 5월 ~ 6월: SNMMI 2026 포스터 발표, 로스앤젤레스.

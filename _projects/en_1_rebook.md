@@ -10,7 +10,7 @@ permalink: /projects/rebook/
 
 [한국어]({{ '/ko/projects/rebook/' | relative_url }}), [Dashboard](https://rebook-fwhz.onrender.com) (in Korean; hosted on a free server, so the first load may take about 30 seconds)
 
-A five-person team project submitted to the finals of the 6th University Accounting Competition (AI accounting analysis track), where I served as team lead. Final results will be announced on December 9, 2026.
+A five-person team project submitted to the finals of the 6th University Accounting Competition (AI accounting analysis track), where I served as team lead. The team was selected as one of the top 5 teams for the final presentation.
 
 We used a language model to extract joint venture guarantees, unrecognized litigation and server useful lives from the 10-K footnotes of US data center companies, and analyzed how financial ratios change once these items are reflected in debt and earnings. The results are published as a web dashboard.
 
